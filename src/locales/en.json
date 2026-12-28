@@ -1,6 +1,5 @@
 {
   "description": "Simple games to pass the time, on your computer or phone.",
-  "gamesTitle": "Games",
   "gameLayout": {
     "home": "Back to all games",
     "openRules": "Open rules",

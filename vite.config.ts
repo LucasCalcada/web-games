@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: 'Web Games',
         short_name: 'Web Games',
-        description: 'Jogos simples para passar o tempo.',
+        description: 'Simple games to pass the time.',
         theme_color: '#171717',
         background_color: '#171717',
         display: 'standalone',
