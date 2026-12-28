@@ -1,6 +1,30 @@
 {
   "description": "Jogos simples para passar o tempo, no computador ou no celular.",
   "gamesTitle": "Jogos",
+  "gameLayout": {
+    "home": "Voltar para todos os jogos",
+    "openRules": "Abrir regras",
+    "closeRules": "Fechar regras",
+    "rules": "Como jogar"
+  },
+  "minesweeper": {
+    "bombsRemaining_one": "{{count}} bomba restante",
+    "bombsRemaining_other": "{{count}} bombas restantes",
+    "elapsedTime": "Tempo decorrido: {{time}}",
+    "board": "Tabuleiro de campo minado",
+    "tile": "Linha {{row}}, coluna {{column}}: {{state}}",
+    "covered": "coberta",
+    "flagged": "com bandeira",
+    "correctFlag": "bandeira correta, bomba",
+    "incorrectFlag": "bandeira incorreta, sem bomba",
+    "empty": "vazia",
+    "bomb": "bomba",
+    "number_one": "{{count}} bomba vizinha",
+    "number_other": "{{count}} bombas vizinhas",
+    "won": "Você venceu!",
+    "lost": "Você encontrou uma bomba.",
+    "restart": "Jogar novamente"
+  },
   "games": {
     "sudoku": "Sudoku",
     "minesweeper": "Campo minado",

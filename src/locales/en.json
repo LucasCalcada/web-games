@@ -1,6 +1,30 @@
 {
   "description": "Simple games to pass the time, on your computer or phone.",
   "gamesTitle": "Games",
+  "gameLayout": {
+    "home": "Back to all games",
+    "openRules": "Open rules",
+    "closeRules": "Close rules",
+    "rules": "How to play"
+  },
+  "minesweeper": {
+    "bombsRemaining_one": "{{count}} bomb remaining",
+    "bombsRemaining_other": "{{count}} bombs remaining",
+    "elapsedTime": "Elapsed time: {{time}}",
+    "board": "Minesweeper board",
+    "tile": "Row {{row}}, column {{column}}: {{state}}",
+    "covered": "covered",
+    "flagged": "flagged",
+    "correctFlag": "correct flag, bomb",
+    "incorrectFlag": "incorrect flag, no bomb",
+    "empty": "empty",
+    "bomb": "bomb",
+    "number_one": "{{count}} neighboring bomb",
+    "number_other": "{{count}} neighboring bombs",
+    "won": "You won!",
+    "lost": "You revealed a bomb.",
+    "restart": "Play again"
+  },
   "games": {
     "sudoku": "Sudoku",
     "minesweeper": "Minesweeper",
