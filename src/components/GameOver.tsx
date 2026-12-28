@@ -14,7 +14,7 @@ export function GameOver({
   onRestart,
 }: GameOverProps) {
   return (
-    <div className="game-over absolute inset-0 flex flex-col items-center justify-center gap-5 rounded-xl bg-neutral-950/55 p-6 text-center backdrop-blur-sm">
+    <div className="game-over fixed inset-x-0 bottom-0 top-[var(--game-header-height)] z-20 flex flex-col items-center justify-center gap-5 bg-neutral-950/55 p-6 text-center backdrop-blur-sm">
       <h2 className="text-2xl font-bold text-neutral-100" role="status">
         {title}
       </h2>
