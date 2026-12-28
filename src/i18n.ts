@@ -4,7 +4,9 @@ import en from './locales/en.json'
 import ptBR from './locales/pt-BR.json'
 
 function browserLanguage(): 'pt-BR' | 'en' {
-  for (const language of navigator.languages?.length ? navigator.languages : [navigator.language]) {
+  for (const language of navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language]) {
     const base = language.toLowerCase().split('-')[0]
     if (base === 'pt') return 'pt-BR'
     if (base === 'en') return 'en'
@@ -24,7 +26,9 @@ void i18n.use(initReactI18next).init({
 
 function updateDocument(language: string) {
   document.documentElement.lang = language
-  document.querySelector('meta[name="description"]')?.setAttribute('content', i18n.t('description'))
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute('content', i18n.t('description'))
 }
 
 updateDocument(i18n.resolvedLanguage ?? 'pt-BR')
