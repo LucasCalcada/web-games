@@ -14,8 +14,8 @@ export function GameLayout({ title, rules, children }: GameLayoutProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   return (
-    <div className="game-layout flex min-h-screen min-h-svh flex-col">
-      <header>
+    <div className="game-layout grid min-h-screen min-h-svh">
+      <header className="z-10 col-start-1 row-start-1 self-start">
         <nav className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-5">
           <Link
             to="/"
@@ -37,7 +37,9 @@ export function GameLayout({ title, rules, children }: GameLayoutProps) {
           </button>
         </nav>
       </header>
-      <div className="flex flex-1 flex-col justify-center">{children}</div>
+      <div className="col-start-1 row-start-1 flex flex-col justify-center py-[5.25rem]">
+        {children}
+      </div>
       <dialog
         ref={dialogRef}
         aria-labelledby="rules-title"
