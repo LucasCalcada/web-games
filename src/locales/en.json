@@ -25,6 +25,8 @@
     "restart": "Play again"
   },
   "hanoi": {
+    "diskCount": "Number of disks",
+    "start": "Start",
     "moves_one": "{{count}} move",
     "moves_other": "{{count}} moves",
     "restart": "Restart",
