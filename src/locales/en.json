@@ -26,10 +26,6 @@
     "restart": "Play again"
   },
   "games": {
-    "sudoku": "Sudoku",
-    "minesweeper": "Minesweeper",
-    "queens": "Queens",
-    "tango": "Tango",
-    "wordle": "Wordle"
+    "minesweeper": "Minesweeper"
   }
 }
