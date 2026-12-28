@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameLayout } from '../../components/GameLayout'
 import { Tile } from './components/Tile'
-import { GameOver } from './components/GameOver'
+import { GameOver } from '../../components/GameOver'
 import { Timer, type TimerHandle } from './components/Timer'
 import populateBoard from './logic/populate'
 import { getGameStatus, revealTile, toggleFlag } from './logic/actions'
@@ -101,8 +101,13 @@ export function MinesweeperPage() {
           </div>
           {status !== 'playing' && (
             <GameOver
-              status={status}
-              time={finalTime}
+              title={t(`minesweeper.${status}`)}
+              details={
+                status === 'won'
+                  ? t('minesweeper.elapsedTime', { time: finalTime })
+                  : undefined
+              }
+              restartLabel={t('minesweeper.restart')}
               onRestart={restartGame}
             />
           )}

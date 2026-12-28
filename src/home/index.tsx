@@ -2,11 +2,11 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import games, { GameRoute } from '../games'
 
-function renderGame(game: GameRoute) {
+function GameCard({ game }: { game: GameRoute }) {
   const { t } = useTranslation()
 
   return (
-    <li key={game.path} className="rounded-xl bg-neutral-800">
+    <li className="rounded-xl bg-neutral-800">
       <Link
         to={game.path}
         className="block rounded-xl p-4 hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-300"
@@ -38,7 +38,11 @@ export function HomePage() {
       </header>
       <main className="mx-auto max-w-6xl px-6 py-10">
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {games.filter((game) => game.listed).map(renderGame)}
+          {games
+            .filter((game) => game.listed)
+            .map((game) => (
+              <GameCard key={game.path} game={game} />
+            ))}
         </ul>
       </main>
     </>

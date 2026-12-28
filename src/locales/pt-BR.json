@@ -24,7 +24,16 @@
     "lost": "Você encontrou uma bomba.",
     "restart": "Jogar novamente"
   },
+  "hanoi": {
+    "moves_one": "{{count}} movimento",
+    "moves_other": "{{count}} movimentos",
+    "restart": "Recomeçar",
+    "tower": "Torre {{number}}, discos do topo à base: {{disks}}",
+    "empty": "vazia",
+    "won": "Você venceu!"
+  },
   "games": {
-    "minesweeper": "Campo minado"
+    "minesweeper": "Campo minado",
+    "towerOfHanoi": "Torre de Hanói"
   }
 }

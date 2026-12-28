@@ -24,7 +24,16 @@
     "lost": "You revealed a bomb.",
     "restart": "Play again"
   },
+  "hanoi": {
+    "moves_one": "{{count}} move",
+    "moves_other": "{{count}} moves",
+    "restart": "Restart",
+    "tower": "Tower {{number}}, disks from top to bottom: {{disks}}",
+    "empty": "empty",
+    "won": "You won!"
+  },
   "games": {
-    "minesweeper": "Minesweeper"
+    "minesweeper": "Minesweeper",
+    "towerOfHanoi": "Tower of Hanoi"
   }
 }
