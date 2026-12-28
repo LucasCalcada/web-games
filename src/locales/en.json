@@ -1,0 +1,11 @@
+{
+  "description": "Simple games to pass the time, on your computer or phone.",
+  "gamesTitle": "Games",
+  "games": {
+    "sudoku": "Sudoku",
+    "minesweeper": "Minesweeper",
+    "queens": "Queens",
+    "tango": "Tango",
+    "wordle": "Wordle"
+  }
+}
