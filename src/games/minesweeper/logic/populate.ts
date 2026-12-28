@@ -1,4 +1,4 @@
-import { mulberry32 } from '../../helpers/mulberry32'
+import { mulberry32 } from '../../../helpers/mulberry32'
 import type { Minesweeper, Tile } from './types'
 
 const MAX_BOARD_DIMENSION = 32

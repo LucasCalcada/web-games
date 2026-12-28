@@ -1,7 +1,7 @@
 import { Bomb } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { GameLayout } from '../components/GameLayout'
+import { GameLayout } from '../../components/GameLayout'
 import { Tile } from './components/Tile'
 import { GameOver } from './components/GameOver'
 import { Timer, type TimerHandle } from './components/Timer'

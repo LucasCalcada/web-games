@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { CircleHelp, Home, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
 type GameLayoutProps = {
   title: string
@@ -16,13 +17,13 @@ export function GameLayout({ title, rules, children }: GameLayoutProps) {
     <>
       <header>
         <nav className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-5">
-          <a
-            href="#/"
+          <Link
+            to="/"
             aria-label={t('gameLayout.home')}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-neutral-400 hover:bg-neutral-800 hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-300"
           >
             <Home aria-hidden="true" size={22} />
-          </a>
+          </Link>
           <h1 className="min-w-0 flex-1 text-lg font-bold text-neutral-100">
             {title}
           </h1>

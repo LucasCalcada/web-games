@@ -1,73 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { createRoot } from 'react-dom/client'
-import { useTranslation } from 'react-i18next'
-import { Bomb } from 'lucide-react'
-import { MinesweeperPage } from './minesweeper'
+import { AppRouter } from './router'
 import './i18n'
 import './style.css'
-
-function App() {
-  const { t } = useTranslation()
-  const [route, setRoute] = useState(() => window.location.hash)
-
-  useEffect(() => {
-    const updateRoute = () => setRoute(window.location.hash)
-    window.addEventListener('hashchange', updateRoute)
-    return () => window.removeEventListener('hashchange', updateRoute)
-  }, [])
-
-  const games = [
-    {
-      id: 'minesweeper',
-      name: t('games.minesweeper'),
-      Icon: Bomb,
-      href: '#/minesweeper',
-    },
-  ]
-
-  return (
-    <>
-      {route !== '#/minesweeper' && (
-        <header>
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-            <span className="text-lg font-bold tracking-tight text-neutral-100">
-              Games
-            </span>
-          </div>
-        </header>
-      )}
-      {route === '#/minesweeper' ? (
-        <MinesweeperPage />
-      ) : (
-        <main className="mx-auto max-w-6xl px-6 py-10">
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {games.map((game) => (
-              <li key={game.id} className="rounded-xl bg-neutral-800">
-                <a
-                  href={game.href}
-                  className="block rounded-xl p-4 hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-300"
-                >
-                  <div
-                    aria-hidden="true"
-                    className="mb-4 flex aspect-square items-center justify-center rounded-lg bg-[#303030]"
-                  >
-                    <game.Icon
-                      className="h-10 w-10 text-neutral-400 sm:h-12 sm:w-12"
-                      strokeWidth={1.5}
-                    />
-                  </div>
-                  <h2 className="font-semibold text-neutral-100">
-                    {game.name}
-                  </h2>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </main>
-      )}
-    </>
-  )
-}
 
 const root = document.getElementById('root')
 
@@ -77,6 +12,6 @@ if (!root) {
 
 createRoot(root).render(
   <React.StrictMode>
-    <App />
+    <AppRouter />
   </React.StrictMode>,
 )
