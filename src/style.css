@@ -6,3 +6,9 @@ body {
   color-scheme: dark;
   font-family: system-ui, sans-serif;
 }
+
+@media (display-mode: standalone) {
+  .game-layout {
+    min-height: 100dvh;
+  }
+}

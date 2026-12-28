@@ -50,7 +50,7 @@ export function TowerOfHanoiPage() {
       title={t('games.towerOfHanoi')}
       rules={rules[i18n.resolvedLanguage === 'en' ? 'en' : 'pt-BR']}
     >
-      <main className="mx-auto max-w-3xl px-6 py-10">
+      <main className="mx-auto w-full max-w-5xl px-6 py-10">
         <div className="mb-5 flex items-center justify-between gap-4">
           <span className="text-neutral-300">
             {t('hanoi.moves', { count: moves })}

@@ -32,7 +32,7 @@ export function Tower({
       aria-label={label}
       aria-pressed={selected}
       onClick={onSelect}
-      className={`relative flex h-48 min-w-0 flex-1 items-end justify-center rounded-lg pb-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-100 sm:h-64 ${selected ? 'bg-neutral-700' : 'bg-neutral-800 hover:bg-neutral-700/60'}`}
+      className={`relative flex h-48 min-w-0 flex-1 items-end justify-center rounded-lg pb-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-100 sm:h-64 lg:h-80 ${selected ? 'bg-neutral-700' : 'bg-neutral-800 hover:bg-neutral-700/60'}`}
     >
       <span
         aria-hidden="true"

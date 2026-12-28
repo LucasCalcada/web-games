@@ -67,7 +67,7 @@ export function MinesweeperPage() {
       title={t('games.minesweeper')}
       rules={rules[i18n.resolvedLanguage === 'en' ? 'en' : 'pt-BR']}
     >
-      <main className="mx-auto max-w-xl px-6 py-10">
+      <main className="mx-auto w-full max-w-2xl px-6 py-10">
         <div className="grid grid-cols-3 items-center gap-2 text-neutral-100">
           <div />
           <div className="justify-self-center">
