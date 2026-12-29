@@ -1,6 +1,7 @@
 import { Bomb } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router-dom'
 import { GameLayout } from '../common/GameLayout'
 import { Tile } from './components/Tile'
 import { GameOver } from '../common/GameOver'
@@ -9,6 +10,7 @@ import populateBoard from './logic/populate'
 import { getGameStatus, revealTile, toggleFlag } from './logic/actions'
 import type { Minesweeper, Tile as TileData } from './logic/types'
 import { rules } from './rules'
+import { readGame } from './export'
 
 const MAX_SEED = 4_294_967_295
 
@@ -18,14 +20,25 @@ function generateSeed() {
 
 export function MinesweeperPage() {
   const { t, i18n } = useTranslation()
+  const [searchParams] = useSearchParams()
+  const [shared] = useState(() => readGame(searchParams.get('game')))
+  const invalidShare = searchParams.has('game') && !shared
   const timer = useRef<TimerHandle>(null)
   const [finalTime, setFinalTime] = useState('00:00')
-  const [game, setGame] = useState<Minesweeper>(() =>
-    populateBoard(
-      { rows: 9, columns: 9, bombCount: 10, grid: [] },
-      generateSeed(),
-    ),
-  )
+  const [initial, setInitial] = useState(() => {
+    const config = shared ?? {
+      rows: 9,
+      columns: 9,
+      bombCount: 10,
+      seed: generateSeed(),
+    }
+    const { seed, rows, columns, bombCount } = config
+    return {
+      seed,
+      game: populateBoard({ rows, columns, bombCount, grid: [] }, seed),
+    }
+  })
+  const [game, setGame] = useState<Minesweeper>(initial.game)
   const remaining =
     game.bombCount -
     game.grid.flat().filter((tile) => tile.status === 'flagged').length
@@ -45,7 +58,10 @@ export function MinesweeperPage() {
   function restartGame() {
     timer.current?.reset()
     setFinalTime('00:00')
-    setGame(populateBoard({ ...game, grid: [] }, generateSeed()))
+    const seed = generateSeed()
+    const next = populateBoard({ ...game, grid: [] }, seed)
+    setInitial({ seed, game: next })
+    setGame(next)
   }
 
   function renderTile(tile: TileData, rowIndex: number, columnIndex: number) {
@@ -68,6 +84,11 @@ export function MinesweeperPage() {
       rules={rules[i18n.resolvedLanguage === 'en' ? 'en' : 'pt-BR']}
     >
       <main className="mx-auto w-full max-w-2xl px-6 py-10">
+        {invalidShare && (
+          <p className="mb-4 text-center text-neutral-300">
+            {t('gameLayout.invalidShare')}
+          </p>
+        )}
         <div className="grid grid-cols-3 items-center gap-2 text-neutral-100">
           <div />
           <div className="justify-self-center">

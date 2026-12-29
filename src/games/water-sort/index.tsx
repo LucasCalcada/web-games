@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router-dom'
 import { RotateCcw } from 'lucide-react'
 import { GameLayout } from '../common/GameLayout'
 import { GameOver } from '../common/GameOver'
@@ -11,6 +12,7 @@ import populateBoard from './logic/populate'
 import type { WaterSort } from './logic/types'
 import { isGameComplete, isGameLost } from './logic/validate'
 import { rules } from './rules'
+import { readGame } from './export'
 
 const SEED_COUNT = 1_000_000
 const DEFAULT_GAME: WaterSort = {
@@ -22,12 +24,31 @@ const DEFAULT_GAME: WaterSort = {
 
 export function WaterSortPage() {
   const { t, i18n } = useTranslation()
+  const [searchParams] = useSearchParams()
   const timer = useRef<TimerHandle>(null)
   const [finalTime, setFinalTime] = useState('00:00')
   const [generationError, setGenerationError] = useState(false)
   const [initial, setInitial] = useState(() => {
+    const encoded = searchParams.get('game')
+    const shared = readGame(encoded)
+    if (shared) {
+      try {
+        const { seed, colorCount, tubeCount, tubeCapacity } = shared
+        const game = populateBoard(
+          { colorCount, tubeCount, tubeCapacity, tubes: [] },
+          seed,
+        )
+        return { seed, game, invalidShare: false }
+      } catch {
+        // Invalid or unavailable shared boards fall back to a new game.
+      }
+    }
     const seed = Math.floor(Math.random() * SEED_COUNT)
-    return { seed, game: populateBoard(DEFAULT_GAME, seed) }
+    return {
+      seed,
+      game: populateBoard(DEFAULT_GAME, seed),
+      invalidShare: encoded !== null,
+    }
   })
   const [game, setGame] = useState(initial.game)
   const [selected, setSelected] = useState<number | null>(null)
@@ -77,7 +98,7 @@ export function WaterSortPage() {
     }
     timer.current?.reset()
     setFinalTime('00:00')
-    setInitial({ seed, game: next })
+    setInitial({ seed, game: next, invalidShare: false })
     setGame(next)
     setSelected(null)
     setGenerationError(false)
@@ -98,6 +119,11 @@ export function WaterSortPage() {
       rules={rules[i18n.resolvedLanguage === 'en' ? 'en' : 'pt-BR']}
     >
       <main className="mx-auto w-full max-w-5xl px-6 py-10">
+        {initial.invalidShare && (
+          <p className="mb-4 text-center text-neutral-300">
+            {t('gameLayout.invalidShare')}
+          </p>
+        )}
         <div className="mb-6 grid grid-cols-3 items-center gap-2 text-neutral-100">
           <div />
           <div className="justify-self-center">

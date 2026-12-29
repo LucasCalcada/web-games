@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router-dom'
 import { GameLayout } from '../common/GameLayout'
 import { GameOver } from '../common/GameOver'
 import { Tower } from './components/Tower'
@@ -8,6 +9,7 @@ import populateTowers from './logic/populate'
 import type { TowerOfHanoi } from './logic/types'
 import { isGameComplete } from './logic/validate'
 import { rules } from './rules'
+import { readGame } from './export'
 
 const MIN_DISKS = 3
 const MAX_DISKS = 7
@@ -18,8 +20,13 @@ function createGame(diskCount: number) {
 
 export function TowerOfHanoiPage() {
   const { t, i18n } = useTranslation()
-  const [diskCount, setDiskCount] = useState(5)
-  const [game, setGame] = useState<TowerOfHanoi | null>(null)
+  const [searchParams] = useSearchParams()
+  const [shared] = useState(() => readGame(searchParams.get('game')))
+  const invalidShare = searchParams.has('game') && !shared
+  const [diskCount, setDiskCount] = useState(shared?.diskCount ?? 5)
+  const [game, setGame] = useState<TowerOfHanoi | null>(() =>
+    shared ? createGame(shared.diskCount) : null,
+  )
   const [selected, setSelected] = useState<number | null>(null)
   const [moves, setMoves] = useState(0)
   const completed = game !== null && isGameComplete(game)
@@ -54,6 +61,11 @@ export function TowerOfHanoiPage() {
       rules={rules[i18n.resolvedLanguage === 'en' ? 'en' : 'pt-BR']}
     >
       <main className="mx-auto w-full max-w-5xl px-6 py-10">
+        {invalidShare && (
+          <p className="mb-4 text-center text-neutral-300">
+            {t('gameLayout.invalidShare')}
+          </p>
+        )}
         {!game ? (
           <form
             className="mx-auto flex max-w-xs flex-col gap-4"

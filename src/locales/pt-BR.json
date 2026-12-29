@@ -5,7 +5,8 @@
     "openRules": "Abrir regras",
     "closeRules": "Fechar regras",
     "rules": "Como jogar",
-    "elapsedTime": "Tempo decorrido: {{time}}"
+    "elapsedTime": "Tempo decorrido: {{time}}",
+    "invalidShare": "Link de partida inválido. Uma nova partida foi criada."
   },
   "minesweeper": {
     "bombsRemaining_one": "{{count}} bomba restante",

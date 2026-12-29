@@ -5,7 +5,8 @@
     "openRules": "Open rules",
     "closeRules": "Close rules",
     "rules": "How to play",
-    "elapsedTime": "Elapsed time: {{time}}"
+    "elapsedTime": "Elapsed time: {{time}}",
+    "invalidShare": "Invalid game link. A new game was created."
   },
   "minesweeper": {
     "bombsRemaining_one": "{{count}} bomb remaining",
