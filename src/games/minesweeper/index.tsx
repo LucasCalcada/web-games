@@ -1,10 +1,10 @@
 import { Bomb } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { GameLayout } from '../../components/GameLayout'
+import { GameLayout } from '../common/GameLayout'
 import { Tile } from './components/Tile'
-import { GameOver } from '../../components/GameOver'
-import { Timer, type TimerHandle } from './components/Timer'
+import { GameOver } from '../common/GameOver'
+import { Timer, type TimerHandle } from '../common/Timer'
 import populateBoard from './logic/populate'
 import { getGameStatus, revealTile, toggleFlag } from './logic/actions'
 import type { Minesweeper, Tile as TileData } from './logic/types'
@@ -104,7 +104,7 @@ export function MinesweeperPage() {
               title={t(`minesweeper.${status}`)}
               details={
                 status === 'won'
-                  ? t('minesweeper.elapsedTime', { time: finalTime })
+                  ? t('gameLayout.elapsedTime', { time: finalTime })
                   : undefined
               }
               restartLabel={t('minesweeper.restart')}

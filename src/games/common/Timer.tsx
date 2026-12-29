@@ -67,7 +67,7 @@ export const Timer = forwardRef<TimerHandle>(function Timer(_, ref) {
   return (
     <div
       className="flex items-center gap-2"
-      aria-label={t('minesweeper.elapsedTime', { time })}
+      aria-label={t('gameLayout.elapsedTime', { time })}
     >
       <Clock3 aria-hidden="true" size={20} className="text-neutral-400" />
       <span className="font-mono tabular-nums">{time}</span>

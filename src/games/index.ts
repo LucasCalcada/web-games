@@ -1,7 +1,8 @@
-import { Bomb, Layers, type LucideIcon } from 'lucide-react'
+import { Bomb, FlaskConical, Layers, type LucideIcon } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { MinesweeperPage } from './minesweeper'
 import { TowerOfHanoiPage } from './tower-of-hanoi'
+import { WaterSortPage } from './water-sort'
 
 export type GameRoute = {
   name: string
@@ -24,6 +25,13 @@ const games: GameRoute[] = [
     path: '/tower-of-hanoi',
     page: TowerOfHanoiPage,
     icon: Layers,
+    listed: true,
+  },
+  {
+    name: 'games.waterSort',
+    path: '/water-sort',
+    page: WaterSortPage,
+    icon: FlaskConical,
     listed: true,
   },
 ]

@@ -4,12 +4,12 @@
     "home": "Voltar para todos os jogos",
     "openRules": "Abrir regras",
     "closeRules": "Fechar regras",
-    "rules": "Como jogar"
+    "rules": "Como jogar",
+    "elapsedTime": "Tempo decorrido: {{time}}"
   },
   "minesweeper": {
     "bombsRemaining_one": "{{count}} bomba restante",
     "bombsRemaining_other": "{{count}} bombas restantes",
-    "elapsedTime": "Tempo decorrido: {{time}}",
     "board": "Tabuleiro de campo minado",
     "tile": "Linha {{row}}, coluna {{column}}: {{state}}",
     "covered": "coberta",
@@ -34,8 +34,21 @@
     "empty": "vazia",
     "won": "Você venceu!"
   },
+  "waterSort": {
+    "reset": "Reiniciar",
+    "settings": "Configurações",
+    "colorCount": "Quantidade de cores",
+    "tubeCount": "Quantidade de frascos",
+    "applySettings": "Iniciar partida",
+    "generationError": "Não foi possível gerar o jogo. Tente novamente.",
+    "won": "Você venceu!",
+    "lost": "Não há mais movimentos.",
+    "restart": "Jogar novamente",
+    "newGame": "Novo jogo"
+  },
   "games": {
     "minesweeper": "Campo minado",
-    "towerOfHanoi": "Torre de Hanói"
+    "towerOfHanoi": "Torre de Hanói",
+    "waterSort": "Ordenar cores"
   }
 }

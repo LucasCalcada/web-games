@@ -4,12 +4,12 @@
     "home": "Back to all games",
     "openRules": "Open rules",
     "closeRules": "Close rules",
-    "rules": "How to play"
+    "rules": "How to play",
+    "elapsedTime": "Elapsed time: {{time}}"
   },
   "minesweeper": {
     "bombsRemaining_one": "{{count}} bomb remaining",
     "bombsRemaining_other": "{{count}} bombs remaining",
-    "elapsedTime": "Elapsed time: {{time}}",
     "board": "Minesweeper board",
     "tile": "Row {{row}}, column {{column}}: {{state}}",
     "covered": "covered",
@@ -34,8 +34,21 @@
     "empty": "empty",
     "won": "You won!"
   },
+  "waterSort": {
+    "reset": "Reset",
+    "settings": "Settings",
+    "colorCount": "Number of colors",
+    "tubeCount": "Number of tubes",
+    "applySettings": "Start game",
+    "generationError": "Could not generate a game. Please try again.",
+    "won": "You won!",
+    "lost": "No moves left.",
+    "restart": "Play again",
+    "newGame": "New Game"
+  },
   "games": {
     "minesweeper": "Minesweeper",
-    "towerOfHanoi": "Tower of Hanoi"
+    "towerOfHanoi": "Tower of Hanoi",
+    "waterSort": "Water Sort"
   }
 }
