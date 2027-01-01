@@ -4,15 +4,13 @@ import { useSearchParams } from 'react-router-dom'
 import { GameLayout } from '../common/GameLayout'
 import { GameOver } from '../common/GameOver'
 import { Tower } from './components/Tower'
+import { Settings } from './components/Settings'
 import { moveDisk } from './logic/actions'
 import populateTowers from './logic/populate'
 import type { TowerOfHanoi } from './logic/types'
 import { isGameComplete } from './logic/validate'
 import { rules } from './rules'
 import { readGame } from './export'
-
-const MIN_DISKS = 3
-const MAX_DISKS = 7
 
 function createGame(diskCount: number) {
   return populateTowers({ diskCount, towers: [] })
@@ -55,10 +53,20 @@ export function TowerOfHanoiPage() {
     setMoves(0)
   }
 
+  function applySettings(nextDiskCount: number) {
+    setDiskCount(nextDiskCount)
+    if (game) {
+      setGame(createGame(nextDiskCount))
+      setSelected(null)
+      setMoves(0)
+    }
+  }
+
   return (
     <GameLayout
       title={t('games.towerOfHanoi')}
       rules={rules[i18n.resolvedLanguage === 'en' ? 'en' : 'pt-BR']}
+      actions={<Settings diskCount={diskCount} onApply={applySettings} />}
     >
       <main className="mx-auto w-full max-w-5xl px-6 py-10">
         {invalidShare && (
@@ -74,25 +82,12 @@ export function TowerOfHanoiPage() {
               restartGame()
             }}
           >
-            <label
-              htmlFor="disk-count"
-              className="flex justify-between text-neutral-300"
-            >
+            <p className="flex justify-between text-neutral-300">
               <span>{t('hanoi.diskCount')}</span>
               <span className="font-semibold text-neutral-100">
                 {diskCount}
               </span>
-            </label>
-            <input
-              id="disk-count"
-              type="range"
-              min={MIN_DISKS}
-              max={MAX_DISKS}
-              step={1}
-              value={diskCount}
-              onChange={(event) => setDiskCount(Number(event.target.value))}
-              className="min-h-11 w-full accent-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-100"
-            />
+            </p>
             <button
               type="submit"
               className="min-h-11 rounded-lg bg-neutral-100 px-5 font-semibold text-neutral-900 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-100"

@@ -26,6 +26,9 @@
     "restart": "Play again"
   },
   "hanoi": {
+    "settings": "Settings",
+    "closeSettings": "Close settings",
+    "applySettings": "Apply",
     "diskCount": "Number of disks",
     "start": "Start",
     "moves_one": "{{count}} move",
