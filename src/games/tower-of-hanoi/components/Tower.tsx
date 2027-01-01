@@ -49,11 +49,13 @@ export function Tower({
         {tower.disks.map((disk) => (
           <span
             key={disk}
-            className={`h-5 rounded sm:h-6 ${diskColors[(disk - 1) % diskColors.length]}`}
+            className={`flex h-5 items-center justify-center rounded text-xs font-bold text-neutral-900 sm:h-6 sm:text-sm ${diskColors[(disk - 1) % diskColors.length]}`}
             style={{
               width: `${30 + (disk / diskCount) * 60}%`,
             }}
-          />
+          >
+            {disk}
+          </span>
         ))}
       </span>
     </button>
