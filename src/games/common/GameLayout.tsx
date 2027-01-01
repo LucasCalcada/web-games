@@ -6,17 +6,23 @@ import { Link } from 'react-router-dom'
 type GameLayoutProps = {
   title: string
   rules: string[]
+  actions?: ReactNode
   children: ReactNode
 }
 
-export function GameLayout({ title, rules, children }: GameLayoutProps) {
+export function GameLayout({
+  title,
+  rules,
+  actions,
+  children,
+}: GameLayoutProps) {
   const { t } = useTranslation()
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   return (
     <div className="game-layout grid min-h-screen min-h-svh [--game-header-height:5.25rem]">
       <header className="z-10 col-start-1 row-start-1 self-start">
-        <nav className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-5">
+        <nav className="mx-auto flex max-w-6xl items-center gap-1 px-4 py-5 sm:gap-4 sm:px-6">
           <Link
             to="/"
             aria-label={t('gameLayout.home')}
@@ -24,9 +30,12 @@ export function GameLayout({ title, rules, children }: GameLayoutProps) {
           >
             <Home aria-hidden="true" size={22} />
           </Link>
-          <h1 className="min-w-0 flex-1 text-lg font-bold text-neutral-100">
+          <h1 className="min-w-0 flex-1 truncate text-lg font-bold text-neutral-100">
             {title}
           </h1>
+          {actions && (
+            <div className="flex shrink-0 items-center gap-1">{actions}</div>
+          )}
           <button
             type="button"
             aria-label={t('gameLayout.openRules')}

@@ -34,7 +34,7 @@ export function Settings({ colorCount, tubeCount, onApply }: SettingsProps) {
         type="button"
         title={t('waterSort.settings')}
         onClick={openSettings}
-        className="flex h-11 w-11 items-center justify-center rounded-lg bg-neutral-800 text-neutral-100 hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-100"
+        className="flex h-11 w-11 items-center justify-center rounded-lg text-neutral-400 hover:bg-neutral-800 hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-300"
       >
         <SettingsIcon size={20} />
       </button>

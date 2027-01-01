@@ -117,6 +117,23 @@ export function WaterSortPage() {
     <GameLayout
       title={t('games.waterSort')}
       rules={rules[i18n.resolvedLanguage === 'en' ? 'en' : 'pt-BR']}
+      actions={
+        <>
+          <button
+            type="button"
+            title={t('waterSort.reset')}
+            onClick={restartGame}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-neutral-400 hover:bg-neutral-800 hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-300"
+          >
+            <RotateCcw size={20} />
+          </button>
+          <Settings
+            colorCount={game.colorCount}
+            tubeCount={game.tubeCount}
+            onApply={applySettings}
+          />
+        </>
+      }
     >
       <main className="mx-auto w-full max-w-5xl px-6 py-10">
         {initial.invalidShare && (
@@ -124,26 +141,8 @@ export function WaterSortPage() {
             {t('gameLayout.invalidShare')}
           </p>
         )}
-        <div className="mb-6 grid grid-cols-3 items-center gap-2 text-neutral-100">
-          <div />
-          <div className="justify-self-center">
-            <Timer ref={timer} />
-          </div>
-          <div className="flex justify-self-end gap-2">
-            <button
-              type="button"
-              title={t('waterSort.reset')}
-              onClick={restartGame}
-              className="flex h-11 w-11 items-center justify-center rounded-lg bg-neutral-800 text-neutral-100 hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-100"
-            >
-              <RotateCcw size={20} />
-            </button>
-            <Settings
-              colorCount={game.colorCount}
-              tubeCount={game.tubeCount}
-              onApply={applySettings}
-            />
-          </div>
+        <div className="mb-6 flex justify-center text-neutral-100">
+          <Timer ref={timer} />
         </div>
         {generationError && (
           <p className="mb-4 text-center text-red-400">
